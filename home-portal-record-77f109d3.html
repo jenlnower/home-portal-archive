@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>雷速 · 轻量导航</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f0f7f5;
+            color: #1d2b2a;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            color: #0f7b7b;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: #0b5e5e;
+        }
+
+        /* 顶部导航 */
+        .nav {
+            background: #ffffff;
+            padding: 1.2rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #cfe2df;
+            box-shadow: 0 1px 6px rgba(0, 45, 40, 0.04);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            backdrop-filter: blur(2px);
+        }
+
+        .nav-brand {
+            font-weight: 600;
+            font-size: 1.3rem;
+            letter-spacing: 0.5px;
+            color: #086a6a;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            font-size: 1rem;
+        }
+
+        .nav-links a {
+            color: #2e4b48;
+            font-weight: 450;
+        }
+
+        .nav-links a:hover {
+            color: #0b7a7a;
+            border-bottom: 2px solid #3fb4ae;
+            padding-bottom: 2px;
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: #086a6a;
+            cursor: pointer;
+        }
+
+        /* hero */
+        .hero {
+            padding: 5rem 5% 4rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 500;
+            color: #154a47;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #2f5551;
+            max-width: 700px;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero .tagline {
+            background: #d9efec;
+            padding: 0.4rem 1rem 0.4rem 1.2rem;
+            border-radius: 40px;
+            display: inline-block;
+            font-size: 0.9rem;
+            color: #0f615c;
+            border-left: 4px solid #2ba89f;
+            margin-bottom: 0.8rem;
+            font-weight: 420;
+        }
+
+        /* 网格卡片区域 */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 460;
+            color: #124a47;
+            text-align: center;
+            margin: 3.5rem 0 1rem;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 2rem auto 1rem;
+            padding: 0 5%;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem 1.8rem;
+            box-shadow: 0 4px 18px rgba(15, 95, 85, 0.06);
+            border: 1px solid #d6e8e4;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(8, 75, 70, 0.08);
+            border-color: #9fd1cb;
+        }
+
+        .card-icon {
+            font-size: 2.2rem;
+            line-height: 1;
+            margin-bottom: 0.2rem;
+        }
+
+        .card h3 {
+            font-weight: 500;
+            font-size: 1.4rem;
+            color: #1b4945;
+            border-left: 5px solid #32b5ab;
+            padding-left: 0.8rem;
+        }
+
+        .card p {
+            color: #3f5f5b;
+            font-size: 0.98rem;
+        }
+
+        .card .small-note {
+            font-size: 0.85rem;
+            color: #5b7c78;
+            border-top: 1px dashed #c7ddda;
+            padding-top: 0.6rem;
+            margin-top: 0.4rem;
+        }
+
+        /* 常见说明块 (faq风格) */
+        .faq-block {
+            max-width: 800px;
+            margin: 4rem auto 3rem;
+            padding: 0 5%;
+        }
+
+        .faq-item {
+            background: #ffffffd6;
+            backdrop-filter: blur(2px);
+            padding: 1.3rem 1.8rem;
+            margin-bottom: 1rem;
+            border-radius: 20px;
+            border: 1px solid #d2e6e2;
+        }
+
+        .faq-item h4 {
+            font-weight: 480;
+            color: #1b5a56;
+            font-size: 1.15rem;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .faq-item h4::before {
+            content: "▹";
+            color: #32aea5;
+            font-size: 1.2rem;
+        }
+
+        .faq-item p {
+            color: #3a5f5b;
+            font-size: 0.98rem;
+            padding-left: 1.6rem;
+        }
+
+        /* 内嵌链接段落 */
+        .context-link {
+            background: #e5f3f0;
+            padding: 1.2rem 2rem;
+            border-radius: 40px;
+            max-width: 700px;
+            margin: 2rem auto 1rem;
+            text-align: center;
+            font-size: 1.08rem;
+            color: #134e4a;
+            border: 1px solid #b7dbd5;
+        }
+
+        .context-link a {
+            font-weight: 550;
+            text-decoration: underline 2px #3fb4ad;
+            text-underline-offset: 4px;
+        }
+
+        /* footer */
+        .footer {
+            background: #ffffffdd;
+            border-top: 1px solid #c7dbd8;
+            padding: 2.5rem 5%;
+            text-align: center;
+            color: #3b625e;
+            font-size: 0.9rem;
+            margin-top: 3rem;
+        }
+
+        .footer span {
+            color: #0f706a;
+        }
+
+        /* 响应式 */
+        @media (max-width: 740px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: white;
+                position: absolute;
+                top: 64px;
+                right: 5%;
+                left: 5%;
+                padding: 1.5rem 2rem;
+                border-radius: 28px;
+                box-shadow: 0 12px 24px rgba(0, 30, 25, 0.08);
+                border: 1px solid #c2dbd6;
+                gap: 1.2rem;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero {
+                padding-top: 3rem;
+                padding-bottom: 2rem;
+            }
+
+            .card {
+                padding: 1.8rem 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .faq-item {
+                padding: 1rem 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+
+            .grid-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .context-link {
+                font-size: 0.98rem;
+                padding: 1rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="nav">
+    <div class="nav-brand">⏎ 雷速</div>
+    <button class="hamburger" id="menuToggle" aria-label="菜单">☰</button>
+    <div class="nav-links" id="navLinks">
+        <a href="#scenes">场景</a>
+        <a href="#faq">说明</a>
+        <a href="#about">概览</a>
+    </div>
+</nav>
+
+<main>
+    <section class="hero">
+        <span class="tagline">⛵ 轻量 · 聚合 · 明晰</span>
+        <h1>雷速：一个偏向克制的信息导航</h1>
+        <p>我们不渲染速度焦虑，也不堆砌浮夸功能。选择从主题本身出发，把常见场景和路径梳理成清晰的卡片，让每次打开都更接近你需要的方向。</p>
+        <p style="font-size: 1rem; color: #436b66;">从关键词背后延伸出的内容结构，比单纯罗列链接更值得停留。</p>
+    </section>
+
+    <!-- 三个场景模块 -->
+    <h2 class="section-title" id="scenes">常见场景 · 三个方向</h2>
+    <div class="grid-cards">
+        <div class="card">
+            <div class="card-icon">🌐</div>
+            <h3>信息速览</h3>
+            <p>无论你是初次接触还是日常使用，快速找到最近更新的动态、分类索引和常用通道，减少翻找的步骤。</p>
+            <div class="small-note">入口清晰，不打扰</div>
+        </div>
+        <div class="card">
+            <div class="card-icon">🧩</div>
+            <h3>轻量工具</h3>
+            <p>一些轻量的查询、转换或备忘功能，不依赖复杂后台，打开即用。适合需要快速回查或临时处理的场景。</p>
+            <div class="small-note">克制设计，只留必要的</div>
+        </div>
+        <div class="card">
+            <div class="card-icon">📋</div>
+            <h3>归档与说明</h3>
+            <p>过去一段时间的更新记录、常见疑问的简短回答，以及一些使用上的小提示。适合想要了解背景或规则的人。</p>
+            <div class="small-note">透明、直接</div>
+        </div>
+    </div>
+
+    <!-- 常见说明 FAQ 摘要 -->
+    <section class="faq-block" id="faq">
+        <h2 style="font-weight: 450; font-size: 1.5rem; color: #154c48; margin-bottom: 1.6rem; border-bottom: 2px solid #b7d7d2; padding-bottom: 0.5rem;">一些常见说明</h2>
+        
+        <div class="faq-item">
+            <h4>这个页面和雷速是什么关系？</h4>
+            <p>这是为 <a href="https://home-portal-rayspeed.com">雷速</a> 设计的一个轻量导航介绍页，聚焦于场景化的内容整理，不替代原有服务。</p>
+        </div>
+
+        <div class="faq-item">
+            <h4>内容更新的频率如何？</h4>
+            <p>没有固定周期，通常随着主题内容的调整而更新。三个场景模块会不定期替换或补充，保持信息有效但不繁杂。</p>
+        </div>
+
+        <div class="faq-item">
+            <h4>为什么强调“克制”和“叙述感”？</h4>
+            <p>很多导航页喜欢用强烈的行动号召或夸张对比。我们更倾向于用自然的语言把选择权交给使用者，你可以在需要的时候直接使用 <a href="https://home-portal-rayspeed.com">雷速</a>，而不用被催促。</p>
+        </div>
+
+        <div class="faq-item">
+            <h4>移动端浏览体验如何？</h4>
+            <p>页面采用了响应式网格和舒适间距，在手机和平板上卡片会自动重排，按钮和链接都有足够大的触控区域。</p>
+        </div>
+    </section>
+
+    <!-- 嵌入链接的自然段落 -->
+    <div class="context-link">
+        如果你留意过之前版本的变化，会发现这次更偏向内容结构的梳理。当然，你任何时候都可以直接通过 <a href="https://home-portal-rayspeed.com">雷速</a> 回到主页面。
+    </div>
+</main>
+
+<footer class="footer" id="about">
+    <p style="margin-bottom: 0.3rem;">雷速 · 不堆砌，不喧哗</p>
+    <p>基于内容主题的轻量导航 · 蓝绿色调 · 网格卡片</p>
+    <p style="margin-top: 0.8rem; font-size: 0.8rem; color: #507b76;">&copy; 2025 · 本页仅作展示与引导</p>
+</footer>
+
+<script>
+    document.getElementById('menuToggle').addEventListener('click', function() {
+        const nav = document.getElementById('navLinks');
+        nav.classList.toggle('open');
+    });
+</script>
+</body>
+</html>
